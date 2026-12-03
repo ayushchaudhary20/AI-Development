@@ -1,3 +1,4 @@
+# ------------------------------Basisc Python ------------------------------
 # user = { "name" : "Ayush",
 #           "Email" : "ayush@example.com",
 #            "age" : 25 , 
@@ -121,6 +122,7 @@
 
 # print(f"New list containing all the documents names is {docs}")
 
+# --------------------------Lambda, Filter, Map, Reduce --------------------------
 
 # cube = lambda x: x**3
 # print(f"{cube(3)}")
@@ -172,59 +174,279 @@
 # result = reduce(lambda x,y: x+y, map(lambda x:x**2, filter(lambda x:x>5, numbers)))
 # print(f"{result}")
 
+# --------------------------------Classes and Objects -------------------------------
+# class Employee:
+#     def __init__(self, name, employee_id, salary):
+#         self.name = name
+#         self.employee_id = employee_id
+#         self.salary = salary
 
-class Employee:
-    def __init__(self, name, employee_id, salary):
-        self.name = name
-        self.employee_id = employee_id
-        self.salary = salary
+#     def display(self):
+#         print(f"Name: {self.name} Emplyee ID: {self.employee_id} Salary: {self.salary}")
 
-    def display(self):
-        print(f"Name: {self.name} Emplyee ID: {self.employee_id} Salary: {self.salary}")
+# employee1 = Employee("Ayush00", 1, 50000)
+# employee2 = Employee("Siddhant", 2, 60000)
 
-employee1 = Employee("Ayush00", 1, 50000)
-employee2 = Employee("Siddhant", 2, 60000)
-
-employee1.display()
-employee2.display()
-
-
-class Calculator:
-    def add(self, a , b):
-        return a + b
-
-    def subtract(self, a ,b):
-        return a - b
-    def multiply(self, a , b):
-        return a * b
-
-    def divide(self, a , b):
-        if b !=0:
-            return a / b
-        else:
-            return "Error: Division by zero is not allowed."
-
-result = Calculator()
-
-print(f"Addition: {result.add(10,5)}")
-print(f"Subtraction: {result.subtract(10,5)}")
-print(f"Multiplication: {result.multiply(10,5)}")
-print(f"Division: {result.divide(10,5)}")
+# employee1.display()
+# employee2.display()
 
 
-class Document:
-    def __init__(self, name, pages, file_type):
-        self.name = name
-        self.pages = pages
-        self.file_type = file_type
+# class Calculator:
+#     def add(self, a , b):
+#         return a + b
 
-    def display_info(self):
-        print(f"Document Name: {self.name} Pages: {self.pages} File Type: {self.file_type}")
+#     def subtract(self, a ,b):
+#         return a - b
+#     def multiply(self, a , b):
+#         return a * b
 
-doc1= Document("Python.pdf", 120, "PDF")
-doc2= Document("FastAPI.pdf", 85, "PDF")
-doc3= Document("RAG.pdf", 60, "PDF")
-doc1.display_info()
-doc2.display_info()
-doc3.display_info()
+#     def divide(self, a , b):
+#         if b !=0:
+#             return a / b
+#         else:
+#             return "Error: Division by zero is not allowed."
 
+# result = Calculator()
+
+# print(f"Addition: {result.add(10,5)}")
+# print(f"Subtraction: {result.subtract(10,5)}")
+# print(f"Multiplication: {result.multiply(10,5)}")
+# print(f"Division: {result.divide(10,5)}")
+
+
+# class Document:
+#     def __init__(self, name, pages, file_type):
+#         self.name = name
+#         self.pages = pages
+#         self.file_type = file_type
+
+#     def display_info(self):
+#         print(f"Document Name: {self.name} Pages: {self.pages} File Type: {self.file_type}")
+
+# doc1= Document("Python.pdf", 120, "PDF")
+# doc2= Document("FastAPI.pdf", 85, "PDF")
+# doc3= Document("RAG.pdf", 60, "PDF")
+# doc1.display_info()
+# doc2.display_info()
+# doc3.display_info()
+
+# -------------------------------Inheritance -------------------------------
+
+
+# class Person:
+#     def introduce(self):
+#         print("I am a person")
+
+
+# class Employee(Person):
+#     def work(self):
+#         print("I am working")
+
+
+# emp = Employee()
+# emp.introduce()  # Parent method
+# emp.work()       # Child method
+
+
+# class Father:
+#     def father_skill(self):
+#         print("Father: Programming")
+
+
+# class Mother:
+#     def mother_skill(self):
+#         print("Mother: Communication")
+
+
+# class Child(Father, Mother):
+#     def child_skill(self):
+#         print("Child: Problem Solving")
+
+
+# child = Child()
+# child.father_skill()
+# child.mother_skill()
+# child.child_skill()
+
+
+# class Vehicle:
+#     def start(self):
+#         print("Vehicle started")
+
+
+# class Car(Vehicle):
+#     def drive(self):
+#         print("Car is driving")
+
+
+# class ElectricCar(Car):
+#     def charge(self):
+#         print("Electric car is charging")
+
+
+# tesla = ElectricCar()
+
+# tesla.start()
+# tesla.drive()
+# tesla.charge()
+
+
+
+# class Person:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+
+
+# class Employee(Person):
+#     def __init__(self, name, age, salary):
+#         super().__init__(name, age)
+#         self.salary = salary
+
+#     def display(self):
+#         print(f"Name: {self.name} Age: {self.age} Salary: {self.salary}")
+
+
+# emp = Employee("Ayush", 25, 50000)
+# emp.display() 
+
+# class Animal:
+#     def sound(self):
+#         print(f"Animal makes a sound")
+
+
+# class Dog(Animal):
+
+#     def sound(self):
+#         print(f"Dog barks")
+
+
+# animal = Animal()
+# dog = Dog()
+# animal.sound()
+# dog.sound()
+
+
+# class CreditCard:
+#     def pay(self):
+#         print(f"Payment made by Credit card")
+
+# class UPI:
+#     def pay(self):
+#         print(f"Payment made by UPI")
+
+# class NetBanking:
+#     def pay(self):
+#         print(f"Payment made by net banking")
+
+
+# payment = [CreditCard(), UPI(), NetBanking()]
+
+# for method in payment:
+#     method.pay()
+
+
+# class BankAccount:
+#     def __init__(self,balance):
+#         self.__balance = balance
+
+#     def deposit(self, amount):
+#         if amount > 0:
+#             self.__balance += amount
+#             print(f"Deposited:{amount}. New Balance is:{self.__balance}")
+
+#     def withdrawal(self, amount):
+#             if amount > 0 and amount <= self.__balance:
+#                 self.__balance -= amount
+#                 print(f"Withdrawal:{amount}. New Balance is:{self.__balance}")
+#             else:
+#                 print(f"Insufficient balance or invalid amount. Current Balance is: {self.__balance}")
+
+#     def get_balance(self):
+#         return self.__balance
+
+
+# Payment = BankAccount(1000)
+
+# Payment.deposit(500)
+# Payment.withdrawal(200)
+# Payment.withdrawal(2000)
+# Payment.get_balance()
+
+
+# from abc import ABC, abstractmethod
+
+# class Notification(ABC):
+#     @abstractmethod
+#     def send(self, message):
+#         pass
+
+# class EmailNotification(Notification):
+#     def send(self, message):
+#         print(f"Sending message via Email: {message}")
+
+# class SMSNotification(Notification):
+#     def send(self, message):
+#         print(f"Sending message via SMS: {message}")
+
+# message= SMSNotification()
+# message.send("Hello")
+
+
+# class Calculator:
+#     def divide(self, a , b):
+#        try:
+#            return a/b
+#        except ZeroDivisionError:
+#            print(f"Error: Division by zero is not allowed.")
+#        except TypeError:
+#            print(f"Error: Invalid input type. Please provide numbers")
+
+# result = Calculator()
+# result.divide(10,0) 
+
+
+# list= [10, 20, 30, 40, 50]
+
+# index = int(input("Enter a number:"))
+
+# try:
+#     print(f"The value at index {index} is: {list[index]}")
+
+# except IndexError:
+#     print(f"Error: Index out of range. Please provide a valid index.")
+
+# except ValueError:
+#     print(f"Error: Invalid input type. Please provide an integer index.")
+
+
+# number = int(input("Enter a number:"))
+
+# if number < 0:
+#     raise ValueError("Error: Marks cannot be negative.")
+
+# elif number > 100:
+#     raise ValueError("Error: Marks cannot be greater than 100.")
+
+# else:
+#     print(f"The marks is: {number}")
+
+
+
+
+
+# def divide( a , b):
+#     if b == 0:
+#         raise ZeroDivisionError("Error: Division by zero is not allowed.")
+#     elif a or b is not int:
+#         raise ValueError("Error: Invalid input type. Please enter a number")
+#     else:
+#         return a/b
+
+
+# a = int(input("Enter a number:"))
+# b = int(input("Enter b number:"))
+# divide(a,b)
+
+# result = Calculator()
+# result.divide(10,0) 
