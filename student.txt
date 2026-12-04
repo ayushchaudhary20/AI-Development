@@ -1,0 +1,4 @@
+Name: Ayush
+Course: MCA
+Skill: Python
+Skill: React
