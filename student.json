@@ -1,0 +1,11 @@
+{
+    "name": "Ayush",
+    "age": 24,
+    "department": "IT",
+    "skills": [
+        "Python",
+        "JavaScript",
+        "HTML",
+        "CSS"
+    ]
+}

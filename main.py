@@ -450,3 +450,30 @@
 
 # result = Calculator()
 # result.divide(10,0) 
+
+
+# import math
+# import random
+# import calculator
+# print(f"{math.sqrt(81)}")
+# print(f"{math.factorial(5)}")
+# print(f"{math.ceil(5.5)}")
+# print(f"{math.floor(5.5)}")
+
+
+# student = ["Ayush", "Siddhant", "Ritik", "Nitish"]
+# print(f"{random.choice(student)}")
+
+
+# print(f"{calculator.add(20, 2)}")
+# print(f"{calculator.subtract(20, 2)}")
+# print(f"{calculator.multiply(20, 2)}")
+# print(f"{calculator.divide(20, 2)}")
+
+
+
+from student_management import student_details, calculate_total, calculate_average 
+
+student_details("Ayush", "Python")
+calculate_total(85, 90, 95)
+calculate_average(85, 90, 95)
