@@ -472,8 +472,167 @@
 
 
 
-from student_management import student_details, calculate_total, calculate_average 
+# from student_management import student_details, calculate_total, calculate_average 
 
-student_details("Ayush", "Python")
-calculate_total(85, 90, 95)
-calculate_average(85, 90, 95)
+# student_details("Ayush", "Python")
+# calculate_total(85, 90, 95)
+# calculate_average(85, 90, 95)
+
+
+
+# def decorator(func):
+#     def wrapper():
+#         print("Starting Function")
+
+#         func()
+
+#         print("Finishing Function")
+
+#     return wrapper
+
+# @decorator
+# def hello():
+#     print("Hello World")
+
+# hello()    
+
+
+# def decorator(func):
+#     def wrapper(*args, **kwargs):
+#         print("Starting Function")
+
+#         result = func(*args, **kwargs)
+
+#         print("Finishing Function")
+
+#         return result
+
+#     return wrapper
+
+# @decorator
+# def add(a, b):
+#     return a+b
+# print(f"The sum is {add(2, 3)}")
+
+
+# import time 
+
+# start = time.perf_counter()
+
+# print("Program started")
+# time.sleep(2)
+# print("Processing...")
+# time.sleep(3)
+# print("Program Completed")
+
+# end = time.perf_counter()
+# print(f"Total execution time is {end-start} seconds")
+
+# import datetime
+# current = datetime.datetime.now()
+# print(current)
+# print(current.year)
+# print(current.month)
+# print(current.day)
+
+# print(current.strftime("%d-%m-%y"))
+
+# future = current + datetime.timedelta(days=30)
+# print(future)
+
+
+# fruits = ["Apple", "Banana", "Mango", "Orange"]
+
+# itreator = iter(fruits)
+# print(next(itreator))
+# print(next(itreator))
+# print(next(itreator))
+# print(next(itreator))
+# print(next(itreator))
+
+
+# def count_numbers():
+#     yield 1
+#     yield 2
+#     yield 3
+#     yield 4
+#     yield 5
+
+# result = count_numbers()
+
+# print(next(result))
+# print(next(result))
+# print(next(result))
+# print(next(result))
+
+# print(next(result))
+
+# print(next(result))
+
+
+# def even_numbers():
+#     for i in range(1,20):
+#         if i % 2 == 0:
+#             yield i
+
+# for number in even_numbers():
+#     print(number)
+
+
+# number = (i for i in range(1,11) if i % 2 != 0)
+# for num in number:
+#     print(num)
+
+
+students = [
+    {"name": "Amit", "marks": 85},
+    {"name": "Rahul", "marks": 32},
+    {"name": "Neha", "marks": 65},
+    {"name": "Rohit", "marks": 25}
+]    
+
+# def process_students(students):
+#     student = filter(lambda x: x["marks"]>=40, students)
+#     print(list(map(lambda x: x["name"], student)))
+
+# def process_students(students):
+#     for student in students:
+#         try:
+#             if student["marks"] >= 40:
+#                 yield student["name"]
+#         except KeyError:
+#             print(f"Error: Missing 'marks' key for student {student}.")
+
+# for name in process_students(students):
+#     print(name)
+
+from functools import wraps
+import time
+
+def execution_timer(func):
+   @wraps(func)
+   def wrapper(*args, **kwargs):
+       start = time.perf_counter()
+       result = func(*args, **kwargs)
+
+       end = time.perf_counter() 
+
+       print(f" Execution time{end-start:.6f}seconds")
+
+       return result
+   return wrapper
+
+
+
+
+@execution_timer
+def calculate_sum():
+    total = 0
+
+    for i in range(1000000):
+        total += i
+
+    return total
+
+
+print(calculate_sum())   
