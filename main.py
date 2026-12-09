@@ -635,4 +635,4 @@ def calculate_sum():
     return total
 
 
-print(calculate_sum())   
+print(calculate_sum())
