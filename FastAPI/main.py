@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 
 
 app = FastAPI()
@@ -91,4 +91,47 @@ def employee(department:str,city: str = "Chandigarh" ,min_salary:float = 10000):
         "department": department,
         "city": city,
         "salary": min_salary
+    }
+
+class product(BaseModel):
+    name: str
+    price: float
+    
+
+@app.post('/product/{product_id}')
+def product(product_id:int,category:str, min_price:float, product: product):
+    return {
+    "product id":product_id,    
+    "category": category,
+    "price": min_price,
+    "product": product
+}
+
+class Employee(BaseModel):
+    name: str = Field(min_length=3)
+    age: int = Field(ge= 18, le=60)
+    salary: float = Field(gt=0)
+    department: str ="IT"
+
+@app.post("/validate")
+def employee(employee: Employee):
+    return {
+        "name": employee.name,
+        "age": employee.age,
+        "salary": employee.salary,
+        "department": employee.department 
+    }
+
+class User(BaseModel):
+    name: str
+    email: str
+    age: int
+
+@app.post("/user",response_model=User)
+def user(user: User):
+    return {
+        "name": user.name,
+        "age" : user.age,
+        "email": user.email,
+        "password" : 12345
     }
