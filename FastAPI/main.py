@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,HTTPException
 from pydantic import BaseModel,Field
 
 
@@ -61,7 +61,7 @@ def add_employ(employ: employees):
 class Employees(BaseModel):
     salary: float
 
-@app.put("/employees/{employee_id}")
+# @app.put("/employees/{employee_id}")
 def update_employee(employee_id: int,employee:Employees):
     return {
         "message": "Employee updated successfully",
@@ -134,4 +134,99 @@ def user(user: User):
         "age" : user.age,
         "email": user.email,
         "password" : 12345
+    }
+
+
+class Product(BaseModel):
+    name: str
+    price: float
+
+@app.post("/products",status_code=201,response_model=Product)
+def product(product:Product):
+    return product
+
+
+@app.get("/employee/{employee_id}")
+def get_employee(employee_id: int):
+
+    if employee_id != 1:
+        raise HTTPException(
+            status_code=404,
+            detail="Employee not found"
+        )
+
+    return {
+        "id": 1,
+        "name": "Ayush",
+        "salary": 50000
+    }
+
+
+
+employees = {
+    1: {
+        "id": 1,
+        "name": "Ayush",
+        "salary": 50000
+    },
+    2: {
+            "id": 2,
+            "name": "Ritik",
+            "salary": 50000
+        }
+}
+@app.get("/employee_list")
+def employee():
+    return list(employees.values())
+
+
+class Employee(BaseModel):
+    id: int
+    name: str
+    salary: float
+
+@app.post("/employee_list",status_code=201,response_model=list[Employee])
+def add_employee(employee:Employee):
+    employees[employee.id] = employee.model_dump()
+    return list(employees.values())
+
+
+@app.get("/employees/{employee_id}")
+def employeebyid(employee_id:int):
+    print("Received ID:", employee_id)
+    print("Employee dictionary:", employees)
+    print("Available keys:", list(employees.keys()))
+    print("ID exists:", employee_id in employees)
+    if employee_id not in employees:
+        raise HTTPException(status_code=404, detail="Employee not found")
+
+    return employees[employee_id]
+
+class EmployeeUpdate(BaseModel):
+    name: str
+    salary: float
+
+@app.put("/employees/{employee_id}")
+def employee_update(employee_id:int,employee:EmployeeUpdate):
+    if employee_id not in employees:
+        raise HTTPException(status_code=404,detail="Employee not found")
+
+    employees[employee_id]["name"]=employee.name
+    employees[employee_id]["salary"]=employee.salary
+
+    return {
+        "message": "Employee updated Successfully",
+        "employee": employees[employee_id]
+    }
+
+@app.delete("/employees/{employee_id}")
+def employee_update(employee_id:int):
+    if employee_id not in employees:
+        raise HTTPException(status_code=404,detail="Employee not found")
+
+    deleted_employee= employees.pop(employee_id)
+
+    return {
+        "message": "Employee deleted Successfully",
+        "employee": deleted_employee
     }
