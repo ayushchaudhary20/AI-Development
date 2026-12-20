@@ -1,5 +1,6 @@
 from fastapi import FastAPI,HTTPException
 from pydantic import BaseModel,Field
+from db import test_connection,engine, Base
 
 
 app = FastAPI()
@@ -230,3 +231,9 @@ def employee_update(employee_id:int):
         "message": "Employee deleted Successfully",
         "employee": deleted_employee
     }
+
+test_connection()
+
+Base.metadata.create_all(bind=engine)
+
+print("Employee table created successfully!")
