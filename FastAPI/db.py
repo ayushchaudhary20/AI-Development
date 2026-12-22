@@ -31,3 +31,10 @@ def test_connection():
         result = connection.execute(text("SELECT 1"))
         print("Database connected successfully!")
         print("Result:", result.scalar())
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

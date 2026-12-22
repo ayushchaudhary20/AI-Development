@@ -1,239 +1,315 @@
-from fastapi import FastAPI,HTTPException
+from fastapi import FastAPI,HTTPException,Depends
 from pydantic import BaseModel,Field
-from db import test_connection,engine, Base
-
+from sqlalchemy.orm import Session
+from db import test_connection,engine, Base,get_db
+from model import Employee
+from schema import EmployeeCreate, EmployeeResponse,EmployeeUpdate
 
 app = FastAPI()
 
-@app.get('/')
-def home():
-    return {"message" : "Welcome to home"}
+# @app.get('/')
+# def home():
+#     return {"message" : "Welcome to home"}
 
-@app.get('/about')
-def about():
-    return {
-    "name": "Ayush",
-    "role": "Full Stack AI Developer"
-}
+# @app.get('/about')
+# def about():
+#     return {
+#     "name": "Ayush",
+#     "role": "Full Stack AI Developer"
+# }
 
-@app.get('/contact')
-def contact():
-    return {
-    "email": "ayush@example.com",
-    "message": "Contact us"
-}
+# @app.get('/contact')
+# def contact():
+#     return {
+#     "email": "ayush@example.com",
+#     "message": "Contact us"
+# }
 
-@app.get('/student')
-def student():
-    return {
-    "students": [
-        {"id": 1, "name": "Ayush", "marks": 85},
-        {"id": 2, "name": "Rahul", "marks": 90}
-    ]
-}
-
-
-class students(BaseModel):
-    id: int
-    name: str
-    mark: float
-
-@app.post("/students")
-def add_student(student: students):
-    return {
-        "message": "student added successfully",
-        "student": student
-    }    
+# @app.get('/student')
+# def student():
+#     return {
+#     "students": [
+#         {"id": 1, "name": "Ayush", "marks": 85},
+#         {"id": 2, "name": "Rahul", "marks": 90}
+#     ]
+# }
 
 
-class employees(BaseModel):
-    id: int
-    name: str
-    department: str
-    salary: float
+# class students(BaseModel):
+#     id: int
+#     name: str
+#     mark: float
 
-@app.post("/employ")
-def add_employ(employ: employees):
-    return {
-        "message": "employ added successfully",
-        "student": employ
-    }  
-
-class Employees(BaseModel):
-    salary: float
-
-# @app.put("/employees/{employee_id}")
-def update_employee(employee_id: int,employee:Employees):
-    return {
-        "message": "Employee updated successfully",
-        "employee_id": employee_id,
-        "employee": employee
-    }
-
-@app.delete("/student/{student_id}")
-def delete_student(student_id: int):
-    return {
-        "message": "Student deleted successfully",
-        "employee_id": student_id
-    }
-
-@app.get('/product')
-def product(category:str, min_price:float):
-    return {
-    "category": category,
-    "price": min_price
-}
+# @app.post("/students")
+# def add_student(student: students):
+#     return {
+#         "message": "student added successfully",
+#         "student": student
+#     }    
 
 
-@app.get("/employees")
-def employee(department:str,city: str = "Chandigarh" ,min_salary:float = 10000):
-    return {
-        "message": "Employee updated successfully",
-        "department": department,
-        "city": city,
-        "salary": min_salary
-    }
+# class employees(BaseModel):
+#     id: int
+#     name: str
+#     department: str
+#     salary: float
 
-class product(BaseModel):
-    name: str
-    price: float
+# @app.post("/employ")
+# def add_employ(employ: employees):
+#     return {
+#         "message": "employ added successfully",
+#         "student": employ
+#     }  
+
+# class Employees(BaseModel):
+#     salary: float
+
+# # @app.put("/employees/{employee_id}")
+# def update_employee(employee_id: int,employee:Employees):
+#     return {
+#         "message": "Employee updated successfully",
+#         "employee_id": employee_id,
+#         "employee": employee
+#     }
+
+# @app.delete("/student/{student_id}")
+# def delete_student(student_id: int):
+#     return {
+#         "message": "Student deleted successfully",
+#         "employee_id": student_id
+#     }
+
+# @app.get('/product')
+# def product(category:str, min_price:float):
+#     return {
+#     "category": category,
+#     "price": min_price
+# }
+
+
+# @app.get("/employees")
+# def employee(department:str,city: str = "Chandigarh" ,min_salary:float = 10000):
+#     return {
+#         "message": "Employee updated successfully",
+#         "department": department,
+#         "city": city,
+#         "salary": min_salary
+#     }
+
+# class product(BaseModel):
+#     name: str
+#     price: float
     
 
-@app.post('/product/{product_id}')
-def product(product_id:int,category:str, min_price:float, product: product):
-    return {
-    "product id":product_id,    
-    "category": category,
-    "price": min_price,
-    "product": product
-}
+# @app.post('/product/{product_id}')
+# def product(product_id:int,category:str, min_price:float, product: product):
+#     return {
+#     "product id":product_id,    
+#     "category": category,
+#     "price": min_price,
+#     "product": product
+# }
 
-class Employee(BaseModel):
-    name: str = Field(min_length=3)
-    age: int = Field(ge= 18, le=60)
-    salary: float = Field(gt=0)
-    department: str ="IT"
+# # class Employee(BaseModel):
+# #     name: str = Field(min_length=3)
+# #     age: int = Field(ge= 18, le=60)
+# #     salary: float = Field(gt=0)
+# #     department: str ="IT"
 
-@app.post("/validate")
-def employee(employee: Employee):
-    return {
-        "name": employee.name,
-        "age": employee.age,
-        "salary": employee.salary,
-        "department": employee.department 
-    }
+# @app.post("/validate")
+# def employee(employee: Employee):
+#     return {
+#         "name": employee.name,
+#         "age": employee.age,
+#         "salary": employee.salary,
+#         "department": employee.department 
+#     }
 
-class User(BaseModel):
-    name: str
-    email: str
-    age: int
+# class User(BaseModel):
+#     name: str
+#     email: str
+#     age: int
 
-@app.post("/user",response_model=User)
-def user(user: User):
-    return {
-        "name": user.name,
-        "age" : user.age,
-        "email": user.email,
-        "password" : 12345
-    }
-
-
-class Product(BaseModel):
-    name: str
-    price: float
-
-@app.post("/products",status_code=201,response_model=Product)
-def product(product:Product):
-    return product
+# @app.post("/user",response_model=User)
+# def user(user: User):
+#     return {
+#         "name": user.name,
+#         "age" : user.age,
+#         "email": user.email,
+#         "password" : 12345
+#     }
 
 
-@app.get("/employee/{employee_id}")
-def get_employee(employee_id: int):
+# class Product(BaseModel):
+#     name: str
+#     price: float
 
-    if employee_id != 1:
-        raise HTTPException(
-            status_code=404,
-            detail="Employee not found"
-        )
-
-    return {
-        "id": 1,
-        "name": "Ayush",
-        "salary": 50000
-    }
+# @app.post("/products",status_code=201,response_model=Product)
+# def product(product:Product):
+#     return product
 
 
+# @app.get("/employee/{employee_id}")
+# def get_employee(employee_id: int):
 
-employees = {
-    1: {
-        "id": 1,
-        "name": "Ayush",
-        "salary": 50000
-    },
-    2: {
-            "id": 2,
-            "name": "Ritik",
-            "salary": 50000
-        }
-}
-@app.get("/employee_list")
-def employee():
-    return list(employees.values())
+#     if employee_id != 1:
+#         raise HTTPException(
+#             status_code=404,
+#             detail="Employee not found"
+#         )
+
+#     return {
+#         "id": 1,
+#         "name": "Ayush",
+#         "salary": 50000
+#     }
 
 
-class Employee(BaseModel):
-    id: int
-    name: str
-    salary: float
 
-@app.post("/employee_list",status_code=201,response_model=list[Employee])
-def add_employee(employee:Employee):
-    employees[employee.id] = employee.model_dump()
-    return list(employees.values())
+# employees = {
+#     1: {
+#         "id": 1,
+#         "name": "Ayush",
+#         "salary": 50000
+#     },
+#     2: {
+#             "id": 2,
+#             "name": "Ritik",
+#             "salary": 50000
+#         }
+# }
+# @app.get("/employee_list")
+# def employee():
+#     return list(employees.values())
 
 
-@app.get("/employees/{employee_id}")
-def employeebyid(employee_id:int):
-    print("Received ID:", employee_id)
-    print("Employee dictionary:", employees)
-    print("Available keys:", list(employees.keys()))
-    print("ID exists:", employee_id in employees)
-    if employee_id not in employees:
-        raise HTTPException(status_code=404, detail="Employee not found")
+# # class Employee(BaseModel):
+# #     id: int
+# #     name: str
+# #     salary: float
 
-    return employees[employee_id]
+# @app.post("/employee_list",status_code=201,response_model=list[Employee])
+# def add_employee(employee:Employee):
+#     employees[employee.id] = employee.model_dump()
+#     return list(employees.values())
 
-class EmployeeUpdate(BaseModel):
-    name: str
-    salary: float
 
-@app.put("/employees/{employee_id}")
-def employee_update(employee_id:int,employee:EmployeeUpdate):
-    if employee_id not in employees:
-        raise HTTPException(status_code=404,detail="Employee not found")
+# @app.get("/employees/{employee_id}")
+# def employeebyid(employee_id:int):
+#     print("Received ID:", employee_id)
+#     print("Employee dictionary:", employees)
+#     print("Available keys:", list(employees.keys()))
+#     print("ID exists:", employee_id in employees)
+#     if employee_id not in employees:
+#         raise HTTPException(status_code=404, detail="Employee not found")
 
-    employees[employee_id]["name"]=employee.name
-    employees[employee_id]["salary"]=employee.salary
+#     return employees[employee_id]
 
-    return {
-        "message": "Employee updated Successfully",
-        "employee": employees[employee_id]
-    }
+# class EmployeeUpdate(BaseModel):
+#     name: str
+#     salary: float
 
-@app.delete("/employees/{employee_id}")
-def employee_update(employee_id:int):
-    if employee_id not in employees:
-        raise HTTPException(status_code=404,detail="Employee not found")
+# @app.put("/employees/{employee_id}")
+# def employee_update(employee_id:int,employee:EmployeeUpdate):
+#     if employee_id not in employees:
+#         raise HTTPException(status_code=404,detail="Employee not found")
 
-    deleted_employee= employees.pop(employee_id)
+#     employees[employee_id]["name"]=employee.name
+#     employees[employee_id]["salary"]=employee.salary
 
-    return {
-        "message": "Employee deleted Successfully",
-        "employee": deleted_employee
-    }
+#     return {
+#         "message": "Employee updated Successfully",
+#         "employee": employees[employee_id]
+#     }
+
+# @app.delete("/employees/{employee_id}")
+# def employee_update(employee_id:int):
+#     if employee_id not in employees:
+#         raise HTTPException(status_code=404,detail="Employee not found")
+
+#     deleted_employee= employees.pop(employee_id)
+
+#     return {
+#         "message": "Employee deleted Successfully",
+#         "employee": deleted_employee
+#     }
 
 test_connection()
 
 Base.metadata.create_all(bind=engine)
 
-print("Employee table created successfully!")
+
+@app.post("/employee", status_code=201)
+def create_employee(
+    employee: EmployeeCreate,
+    db: Session = Depends(get_db)
+):
+    new_employee = Employee(
+        name=employee.name,
+        department=employee.department,
+        salary=employee.salary
+    )
+
+    db.add(new_employee)
+    db.commit()
+    db.refresh(new_employee)
+
+    return {
+        "message": "Employee added successfully",
+        "employee": {
+            "id": new_employee.id,
+            "name": new_employee.name,
+            "department": new_employee.department,
+            "salary": new_employee.salary
+        }
+    }
+
+
+@app.get("/employee", response_model=list[EmployeeResponse])
+def get_employee(db:Session= Depends(get_db)):
+    employee= db.query(Employee).all()
+    return employee
+
+@app.get("/employee/{employee_id}",response_model=EmployeeResponse)
+def search_employee(employee_id: int, db: Session=Depends(get_db)):
+    employee= db.query(Employee).filter(Employee.id ==employee_id).first()
+
+    if employee is None:
+        raise HTTPException(status_code=404, detail="Employee not found")
+
+    return employee
+
+@app.put("/employee/{employee_id}", response_model= EmployeeUpdate)
+def update_employee(employee_id:int, employee_update:EmployeeUpdate,db:Session=Depends(get_db)):
+
+    employee = db.query(Employee).filter(Employee.id == employee_id).first()
+
+    if employee is None:
+        raise HTTPException(status_code=404, detail="Employee not Found")
+
+    employee.name= employee_update.name
+    employee.department= employee_update.department
+    employee.salary= employee_update.salary
+
+    db.commit()
+    db.refresh(employee)
+
+    return employee
+
+
+
+@app.delete("/employee/{employee_id}")
+def delete_employee(employee_id:int,db:Session=Depends(get_db)):
+
+    employee = db.query(Employee).filter(Employee.id == employee_id).first()
+
+    if employee is None:
+        raise HTTPException(status_code=404, detail="Employee not Found")
+
+    db.delete(employee)
+    db.commit()
+
+    return {
+        "message" : "Employee Deleted successfully",
+        "employee" : employee_id
+    }
