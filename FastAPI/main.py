@@ -1,6 +1,6 @@
 from fastapi import FastAPI,HTTPException,Depends
 from pydantic import BaseModel,Field
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session,joinedload
 from db import test_connection,engine, Base,get_db
 from model import Employee
 from schema import EmployeeCreate, EmployeeResponse,EmployeeUpdate
@@ -267,12 +267,12 @@ def create_employee(
 
 @app.get("/employee", response_model=list[EmployeeResponse])
 def get_employee(db:Session= Depends(get_db)):
-    employee= db.query(Employee).all()
+    employee= db.query(Employee).options(joinedload(Employee.department)).all()
     return employee
 
 @app.get("/employee/{employee_id}",response_model=EmployeeResponse)
 def search_employee(employee_id: int, db: Session=Depends(get_db)):
-    employee= db.query(Employee).filter(Employee.id ==employee_id).first()
+    employee= db.query(Employee).options(joinedload(Employee.department)).filter(Employee.id ==employee_id).first()
 
     if employee is None:
         raise HTTPException(status_code=404, detail="Employee not found")
