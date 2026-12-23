@@ -17,7 +17,7 @@ class Employee(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(100), nullable=False)
-    department = Column(Integer, ForeignKey("department.id"))
+    department_id = Column(Integer, ForeignKey("department.id"))
     salary = Column(Float)
 
     department= relationship("Department",

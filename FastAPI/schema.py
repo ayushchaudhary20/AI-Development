@@ -5,11 +5,17 @@ class EmployeeCreate(BaseModel):
     department: str
     salary: float = Field(gt=0)
 
+class DepartmentResponse(BaseModel):
+    id: int
+    name: str
+
+    model_config= ConfigDict(from_attributes = True)
+
 class EmployeeResponse(BaseModel):
     id: int
     name: str
-    department: str
     salary: float
+    department: DepartmentResponse
 
     model_config= ConfigDict(from_attributes = True)
 
