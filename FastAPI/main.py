@@ -236,7 +236,7 @@ app = FastAPI()
 
 test_connection()
 
-Base.metadata.create_all(bind=engine)
+# Base.metadata.create_all(bind=engine)
 
 
 @app.post("/employee", status_code=201)

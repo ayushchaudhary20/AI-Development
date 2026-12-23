@@ -5,7 +5,7 @@ from sqlalchemy import pool
 
 from alembic import context
 
-from db import Base
+from db import Base,engine
 from model import Employee, Department
 
 # this is the Alembic Config object, which provides
@@ -60,11 +60,12 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
-    connectable = engine_from_config(
-        config.get_section(config.config_ini_section, {}),
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
+    connectable = engine
+    # connectable = engine_from_config(
+    #     config.get_section(config.config_ini_section, {}),
+    #     prefix="sqlalchemy.",
+    #     poolclass=pool.NullPool,
+    # )
 
     with connectable.connect() as connection:
         context.configure(
