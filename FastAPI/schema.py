@@ -2,7 +2,7 @@ from pydantic import BaseModel,Field,ConfigDict
 
 class EmployeeCreate(BaseModel):
     name: str= Field(min_length=3)
-    department: str
+    department_id: int
     salary: float = Field(gt=0)
 
 class DepartmentResponse(BaseModel):
@@ -23,3 +23,23 @@ class EmployeeUpdate(BaseModel):
     name: str= Field(min_length=3)
     department: str
     salary: float = Field(gt=0)
+
+class DepartmentCreate(BaseModel):
+    name: str= Field(min_length=3)
+
+class DepartmentUpdate(BaseModel):
+    name: str= Field(min_length=3)
+
+class EmployeeBasicResponse(BaseModel):
+    id: int
+    name: str
+    salary: float
+
+    model_config = ConfigDict(from_attributes=True)
+
+class DepartmentwithEmployee(BaseModel):
+    id: int
+    name: str
+    employees: list[EmployeeBasicResponse]
+
+    model_config= ConfigDict(from_attributes = True)

@@ -2,8 +2,8 @@ from fastapi import FastAPI,HTTPException,Depends
 from pydantic import BaseModel,Field
 from sqlalchemy.orm import Session,joinedload
 from db import test_connection,engine, Base,get_db
-from model import Employee
-from schema import EmployeeCreate, EmployeeResponse,EmployeeUpdate
+from model import Employee, Department
+from schema import EmployeeCreate, EmployeeResponse,EmployeeUpdate,DepartmentCreate,DepartmentResponse,DepartmentUpdate,DepartmentwithEmployee,EmployeeBasicResponse
 
 app = FastAPI()
 
@@ -244,9 +244,19 @@ def create_employee(
     employee: EmployeeCreate,
     db: Session = Depends(get_db)
 ):
+
+    department = db.query(Department).filter(
+        Department.id == employee.department_id
+    ).first()
+
+    if department is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Department not found"
+        )
     new_employee = Employee(
         name=employee.name,
-        department=employee.department,
+        department=department,
         salary=employee.salary
     )
 
@@ -313,3 +323,43 @@ def delete_employee(employee_id:int,db:Session=Depends(get_db)):
         "message" : "Employee Deleted successfully",
         "employee" : employee_id
     }
+
+@app.post("/department",response_model=DepartmentResponse, status_code=201)
+def create_department(
+    department: DepartmentCreate,
+    db: Session = Depends(get_db)
+):
+
+    existing_department = db.query(Department).filter(
+        Department.name == department.name
+    ).first()
+
+    if existing_department:
+        raise HTTPException(
+            status_code=404,
+            detail="Department is already Exist"
+        )
+    new_department = Department(
+        name=department.name,
+    )
+
+    db.add(new_department)
+    db.commit()
+    db.refresh(new_department)
+
+    return {
+        "message": "Department added successfully",
+        "department": {
+            "id": new_department.id,
+            "name": new_department.name,
+        }
+    }
+
+@app.get("/department/{department_id}",response_model=DepartmentwithEmployee)
+def search_department(department_id: int, db: Session=Depends(get_db)):
+    department= db.query(Department).options(joinedload(Department.employees)).filter(Department.id == department_id).first()
+
+    if department is None:
+        raise HTTPException(status_code=404, detail="Depeartment not found")
+
+    return department
