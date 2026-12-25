@@ -3,7 +3,7 @@ from pydantic import BaseModel,Field
 from sqlalchemy.orm import Session,joinedload
 from db import test_connection,engine, Base,get_db
 from model import Employee, Department
-from schema import EmployeeCreate, EmployeeResponse,EmployeeUpdate,DepartmentCreate,DepartmentResponse,DepartmentUpdate,DepartmentwithEmployee,EmployeeBasicResponse
+from schema import EmployeeCreate, EmployeeResponse,EmployeeUpdate,DepartmentCreate,DepartmentResponse,DepartmentUpdate,DepartmentwithEmployee,EmployeeBasicResponse,DepartmentPatch
 
 app = FastAPI()
 
@@ -363,3 +363,79 @@ def search_department(department_id: int, db: Session=Depends(get_db)):
         raise HTTPException(status_code=404, detail="Depeartment not found")
 
     return department
+
+@app.patch("/department/{department_id}")
+def patch_department(
+    department_id: int,
+    department_update: DepartmentPatch,
+    db: Session = Depends(get_db)
+):
+    department = db.query(Department).filter(
+        Department.id == department_id
+    ).first()
+
+    if department is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Department not found"
+        )
+
+    update_data = department_update.model_dump(
+        exclude_unset=True
+    )
+
+    if not update_data:
+        raise HTTPException(
+            status_code=400,
+            detail="No fields provided for update"
+        )
+
+    if "name" in update_data:
+        existing = db.query(Department).filter(
+            Department.name == update_data["name"],
+            Department.id != department_id
+        ).first()
+
+        if existing:
+            raise HTTPException(
+                status_code=400,
+                detail="Department name already exists"
+            )
+
+    for key, value in update_data.items():
+        setattr(department, key, value)
+
+    db.commit()
+    db.refresh(department)
+
+    return department
+
+from sqlalchemy.orm import joinedload
+
+@app.get("/employees/filter", response_model=list[EmployeeResponse])
+def filter_employees(
+    department_id: int | None = None,
+    min_salary: float | None = None,
+    max_salary: float | None = None,
+    db: Session = Depends(get_db)
+):
+    query = db.query(Employee).options(
+        joinedload(Employee.department)
+    )
+
+    if department_id is not None:
+        query = query.filter(
+            Employee.department_id == department_id
+        )
+
+    if min_salary is not None:
+        query = query.filter(
+            Employee.salary >= min_salary
+        )
+
+    if max_salary is not None:
+        query = query.filter(
+            Employee.salary <= max_salary
+        )
+
+    return query.all()

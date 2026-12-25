@@ -43,3 +43,9 @@ class DepartmentwithEmployee(BaseModel):
     employees: list[EmployeeBasicResponse]
 
     model_config= ConfigDict(from_attributes = True)
+
+class DepartmentPatch(BaseModel):
+    name: str | None = Field(
+        default=None,
+        min_length=2
+    )
