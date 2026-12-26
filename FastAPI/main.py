@@ -439,3 +439,51 @@ def filter_employees(
         )
 
     return query.all()
+
+@app.get("/employees/sort", response_model=list[EmployeeResponse])
+def sort_employees(
+    order: str = "asc",
+    db: Session = Depends(get_db)
+):
+    query = db.query(Employee).options(
+        joinedload(Employee.department)
+    )
+
+    if order == "asc":
+        query = query.order_by(Employee.salary.asc())
+
+    elif order == "desc":
+        query = query.order_by(Employee.salary.desc())
+
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail="Order must be asc or desc"
+        )
+
+    return query.all()
+
+@app.get("/employees", response_model=list[EmployeeResponse])
+def get_employees(
+    page: int = 1,
+    page_size: int = 5,
+    db: Session = Depends(get_db)
+):
+    if page < 1 or page_size < 1:
+        raise HTTPException(
+            status_code=400,
+            detail="Page and page_size must be positive"
+        )
+
+    offset_value = (page - 1) * page_size
+
+    employees = (
+        db.query(Employee)
+        .options(joinedload(Employee.department))
+        .order_by(Employee.id.asc())
+        .offset(offset_value)
+        .limit(page_size)
+        .all()
+    )
+
+    return employees
